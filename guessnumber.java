@@ -10,7 +10,23 @@ public class guessnumber {
         boolean playagain = true;
 
         while (playagain) {
-            int secretnumber = random.nextInt(100) + 1;
+            System.out.println("Choose a level, 1 = Easy(1-50), 2 = Medium(1-100), 3 =  Hard(1-1000)");
+
+            int level = scanner.nextInt();
+            int secretnumber = 0;
+            int maxnumber;
+
+            if(level == 1){
+                secretnumber = random.nextInt(50) + 1;
+                maxnumber = 50;
+            }else if(level == 2){
+                secretnumber = random.nextInt(100) + 1;
+                maxnumber = 100; 
+            }else {
+                secretnumber = random.nextInt(1000) + 1;
+                maxnumber = 1000;
+            }
+            
             int guesses = 0;
             boolean rightguess = false;
 
@@ -30,8 +46,9 @@ public class guessnumber {
 
                 guesses++;
 
-                if(guess < 1 || guess > 100){
-                        System.out.println("Number is not allowed!");
+                if(guess < 1 || guess > maxnumber){
+                    System.out.println("Number is not allowed!");
+
                 }else if(guess < secretnumber){
                     System.out.println("My number is larger");
                 }else if(guess > secretnumber){
